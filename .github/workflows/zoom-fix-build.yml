@@ -32,6 +32,9 @@ jobs:
       # Content-hash compilation cache: unchanged crates hit across craft-libs rev bumps,
       # where the target-dir cache above misses on the new lockfile.
       - uses: mozilla-actions/sccache-action@v0.0.4
+      # The rebased craft-libs rev needs zip ^9.8.2; the committed lockfile pins 9.1.3.
+      - name: Refresh zip pin
+        run: cargo update -p zip
       - name: Build pdfcraft (dev profile)
         env:
           RUSTC_WRAPPER: sccache
