@@ -29,7 +29,12 @@ jobs:
         with:
           workspaces: .
           cache-on-failure: true
+      # Content-hash compilation cache: unchanged crates hit across craft-libs rev bumps,
+      # where the target-dir cache above misses on the new lockfile.
+      - uses: mozilla-actions/sccache-action@v0.0.4
       - name: Build pdfcraft (dev profile)
+        env:
+          RUSTC_WRAPPER: sccache
         run: cargo build -p pdfcraft
       - name: Package artifact
         run: |
