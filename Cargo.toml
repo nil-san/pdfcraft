@@ -206,20 +206,20 @@ hayro-jbig2 = { git = "https://github.com/nil-san/craft-libs", rev = "57727aaf7f
 hayro-cmap = { git = "https://github.com/nil-san/craft-libs", rev = "57727aaf7f8caed80af7528e9207561378bf3035" }
 hayro-postscript = { git = "https://github.com/nil-san/craft-libs", rev = "57727aaf7f8caed80af7528e9207561378bf3035" }
 linesweeper = { git = "https://github.com/nil-san/craft-libs", rev = "57727aaf7f8caed80af7528e9207561378bf3035" }
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
-egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "cabf4c84004cec06dc5502a724fa04939a7c77de" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
 lopdf = { path = "vendor/lopdf" }
 vello_common = { path = "vendor/vello_common" }
