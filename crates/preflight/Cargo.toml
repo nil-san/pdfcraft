@@ -11,7 +11,7 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-craft-cms-v2 = { package = "craft-cms", version = "0.1.0", git = "https://github.com/nil-san/craft-libs", rev = "6e498ec395b6c8bfc437db6316bfeb2ab912fcc3" }
+craft-cms-v2 = { package = "craft-cms", version = "0.1.0", git = "https://github.com/nil-san/craft-libs", rev = "edb89d3a181115c32169b33129f86b475fcb0474" }
 craft-xml = { workspace = true }
 pdfcraft-content = { workspace = true }
 pdfcraft-cos = { workspace = true }
