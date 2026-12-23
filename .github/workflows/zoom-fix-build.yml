@@ -2,7 +2,9 @@ name: PdfCraft zoom-fix test build (fork only)
 
 # Throwaway test build for the fork branch test/zoom-white-flash: builds the app
 # against nil-san/craft-libs@255e020b72 (pageview pasteboard zoom sync) and
-# uploads the dev-profile binary as an artifact to try on a real machine.
+# uploads the release-profile binary as an artifact to try on a real machine.
+# (Release, not dev: the dev-profile binary's opt-level 0 own crates scroll
+# visibly slower than the installed release build, which makes comparison unfair.)
 # This workflow is test scaffolding on the fork only; it is not for upstream.
 on:
   push:
@@ -32,14 +34,14 @@ jobs:
       # Content-hash compilation cache: unchanged crates hit across craft-libs rev bumps,
       # where the target-dir cache above misses on the new lockfile.
       - uses: mozilla-actions/sccache-action@v0.0.4
-      - name: Build pdfcraft (dev profile)
+      - name: Build pdfcraft (release profile)
         env:
           RUSTC_WRAPPER: sccache
-        run: cargo build -p pdfcraft
+        run: cargo build --release -p pdfcraft
       - name: Package artifact
         run: |
           mkdir -p dist
-          cp target/debug/pdfcraft dist/
+          cp target/release/pdfcraft dist/
           strip dist/pdfcraft || true
           tar -czf pdfcraft-zoom-fix-linux-x86_64.tar.gz -C dist .
           ls -lh pdfcraft-zoom-fix-linux-x86_64.tar.gz
