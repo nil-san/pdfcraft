@@ -904,8 +904,8 @@ impl PreferencesDraft for Prefs<'_> {
         *self.draft != saved || *self.selection != SelectionChange::default()
     }
 
-    fn can_ok(&self) -> bool {
-        self.texts.today.is_ok()
+    fn ok_blocked(&self) -> Option<Label> {
+        self.texts.today.as_ref().err().map(|error| Label::from(error.clone()))
     }
 
     fn apply(&mut self) -> Result<(), String> {
