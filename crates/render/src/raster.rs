@@ -553,6 +553,9 @@ fn warning_settings(settings: &InterpreterSettings, warnings: Arc<Mutex<Vec<Rend
                 ExtendedWarning::ColorFallback => RenderWarning::ColourFallback,
                 ExtendedWarning::MalformedIndexedImage => RenderWarning::MalformedIndexedImage,
                 ExtendedWarning::Type3WidthsMissing => RenderWarning::Type3WidthsMissing,
+                // Fork-only shim for the craft-libs #11011 branch: a failed ICC transform reports
+                // a colour fallback.
+                ExtendedWarning::IccProfileFallback(_) => RenderWarning::ColourFallback,
             };
             let mut warnings = lock(&extended_target);
             if !warnings.contains(&warning) {
