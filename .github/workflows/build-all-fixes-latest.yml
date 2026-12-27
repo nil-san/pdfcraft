@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # Keep sccache objects in the GitHub Actions cache, not only on the runner disk.
+  SCCACHE_GHA_ENABLED: "true"
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -26,10 +30,16 @@ jobs:
         with:
           workspaces: .
           cache-on-failure: true
+          # The earlier v0-rust key was created by a failed dependency-resolution
+          # run and never updated with target artifacts. Use a fresh key so this
+          # workflow actually saves and restores the build cache.
+          prefix-key: v1-rust-all-fixes
       - uses: mozilla-actions/sccache-action@v0.0.4
       - name: Resolve dependencies for the fork craft-libs pin
         run: rm -f Cargo.lock
       - name: Run partial-last-row render test
+        env:
+          RUSTC_WRAPPER: sccache
         run: cargo test -p pdfcraft-render --test it partial_last_row -- --nocapture
       - name: Build pdfcraft (release profile)
         env:
