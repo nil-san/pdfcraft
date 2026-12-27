@@ -34,6 +34,8 @@ jobs:
       # Content-hash compilation cache: unchanged crates hit across craft-libs rev bumps,
       # where the target-dir cache above misses on the new lockfile.
       - uses: mozilla-actions/sccache-action@v0.0.4
+      - name: Run partial-last-row render test
+        run: cargo test -p pdfcraft-render --test it partial_last_row -- --nocapture
       - name: Build pdfcraft (release profile)
         env:
           RUSTC_WRAPPER: sccache
