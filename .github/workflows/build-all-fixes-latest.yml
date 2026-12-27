@@ -1,0 +1,49 @@
+name: PdfCraft all-fixes latest build (fork only)
+
+# Fork-only build: latest upstream PdfCraft + the partial-last-row render fix +
+# the craft-libs page-view fix from storytold/craft-libs#11011 (pinned in Cargo.toml).
+# Uploads a release-profile Linux binary for local testing and installation.
+on:
+  push:
+    branches: [build/all-fixes-latest]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .
+          cache-on-failure: true
+      - uses: mozilla-actions/sccache-action@v0.0.4
+      - name: Resolve dependencies for the fork craft-libs pin
+        run: rm -f Cargo.lock
+      - name: Run partial-last-row render test
+        run: cargo test -p pdfcraft-render --test it partial_last_row -- --nocapture
+      - name: Build pdfcraft (release profile)
+        env:
+          RUSTC_WRAPPER: sccache
+        run: cargo build --release -p pdfcraft
+      - name: Package artifact
+        run: |
+          mkdir -p dist
+          cp target/release/pdfcraft dist/
+          strip dist/pdfcraft || true
+          tar -czf pdfcraft-all-fixes-latest-linux-x86_64.tar.gz -C dist .
+          ls -lh pdfcraft-all-fixes-latest-linux-x86_64.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdfcraft-all-fixes-latest-linux-x86_64
+          path: pdfcraft-all-fixes-latest-linux-x86_64.tar.gz
+          retention-days: 14
