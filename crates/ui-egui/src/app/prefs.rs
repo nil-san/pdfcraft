@@ -1,5 +1,7 @@
 use super::settings::{self, PdfCraftSettings};
-use super::{PdfCraftApp, RedactPrefs, Session, actions_ui, canvas, combine_ui, fill_sign, i18n, print_paper, print_ui, stamps_ui, ui_scale};
+use super::{
+    APP_INFO, PdfCraftApp, RedactPrefs, Session, actions_ui, canvas, combine_ui, fill_sign, i18n, print_paper, print_ui, stamps_ui, ui_scale,
+};
 use craft::theme::ModeChoice;
 use craft::window::policy::TitleBarPref;
 use pdfcraft_engine::print::names as print_names;
@@ -87,11 +89,12 @@ impl PdfCraftApp {
 
     /// The suite as Preferences ▸ Appearance shows it: the app's own mode and motion over the
     /// in-memory suite's themes.
-    pub(crate) fn suite_view(&self) -> craft::theme_store::SuiteView {
-        let mut view = self.suite.view();
+    pub(crate) fn suite_view(&self) -> Option<craft::theme_store::SuiteView> {
+        let app = craft::theme::AppId::parse(APP_INFO.id).ok()?;
+        let mut view = self.suite.app_view(&app);
         view.shown.mode = Some(self.theme_preference);
         view.shown.motion = Some(self.animation_effects);
-        view
+        Some(view)
     }
 
     /// Applies what the Appearance page changed to the app's own settings.

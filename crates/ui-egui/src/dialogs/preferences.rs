@@ -797,7 +797,7 @@ impl PreferencesModel for Prefs<'_> {
         }
         let before = self.selection.clone();
         // PdfCraft keeps its own appearance and no favourite themes (L-224).
-        let suite = self.app.suite_view();
+        let Some(suite) = self.app.suite_view() else { return false };
         let system_dark = craft::ui::runtime::env::system_appearance(self.ctx).appearance.mode == Some(craft::theme::Mode::Dark);
         AppearancePage::new(&suite, Bind::bound(&mut *self.selection))
             .can_favorite(false)
