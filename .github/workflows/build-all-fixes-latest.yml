@@ -34,8 +34,9 @@ jobs:
         run: rm -f Cargo.lock
       - name: Run partial-last-row render test
         run: cargo test -p pdfcraft-render --test it partial_last_row -- --nocapture
-      - name: Run screen detail-tile regression test
-        run: cargo test -p pdfcraft-ui-egui --lib a_screen_detail_tile -- --nocapture
+      - name: Run screen detail-tile regression tests
+        run: |
+          cargo test -p pdfcraft-ui-egui --lib canvas::pictures::tests -- --nocapture
       - name: Build pdfcraft (release profile)
         run: cargo build --release -p pdfcraft
       - name: Package artifact
